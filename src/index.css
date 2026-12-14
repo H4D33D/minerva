@@ -1,0 +1,859 @@
+/* Minerva - Copyright (c) 2026 Hadeed Fawad (H4D33D). All rights reserved. */
+
+/* Minerva styles (Back In Black theme)
+   Black, white, one grey (#a0a0a0) and Tyrian purple. Font: Atkinson Hyperlegible.
+
+   1. Variables (keep first)   5. Drop-downs   9. Song list
+   2. Base                     6. Dialogs     10. Start page / Welcome
+   3. Scroll bars              7. Layout      11. Editor
+   4. Buttons                  8. Top bar
+   Equal specificity: later rule wins, so variants go after their base rule. */
+
+/* ---------- 1. Variables ------------------------------------ */
+
+:root {
+  --bg: #000000;
+  --text: #ffffff;
+  --grey: #a0a0a0;
+  /* Title, edge lines, list scroll bar, selected song, search outline, accent button */
+  --tyrian: #66023C;
+  /* Edge line thickness (top bar, song list, scroll bars) */
+  --edge: 4px;
+  /* Corner radius for boxes. Half of the 28px round buttons, so the curves match.
+     (Cover art is the only sharp-cornered box) */
+  --radius: 14px;
+  /* Pill shape for buttons and the title */
+  --pill: 999px;
+  /* Top bar height incl. the bottom line; drop-downs open below it */
+  --bar-height: 52px;
+  /* Search box and the editor's file name share these so they line up */
+  --row-height: 32px;
+  --row-top: 16px;
+  --font: 'Atkinson Hyperlegible', sans-serif;
+}
+
+/* Bundled font (licence in src/fonts), no network needed */
+@font-face { font-family: 'Atkinson Hyperlegible'; src: url('./fonts/AtkinsonHyperlegible-Regular.ttf'); font-weight: 400; }
+@font-face { font-family: 'Atkinson Hyperlegible'; src: url('./fonts/AtkinsonHyperlegible-Bold.ttf'); font-weight: 700; }
+
+/* ---------- 2. Base ----------------------------------------- */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--font);
+  font-size-adjust: 0.58;
+  font-size: 13px;
+  color: var(--text);
+  background: var(--bg);
+  overflow: hidden;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+
+input,
+textarea {
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--grey);
+  border-radius: var(--radius);
+  padding: 6px 12px; /* side padding clears the rounded corners */
+  outline: none;
+  min-width: 0;
+}
+
+input:focus,
+textarea:focus {
+  border-color: var(--text);
+}
+
+textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.muted {
+  color: var(--grey);
+}
+
+.small {
+  font-size: 11px;
+}
+
+/* ---------- 3. Scroll bars ---------------------------------- */
+
+/* Thin purple scroll bars */
+::-webkit-scrollbar {
+  width: var(--edge);
+  height: var(--edge);
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--tyrian);
+}
+
+/* Textareas: 14px scroll bar so the resize handle has room, but the
+   visible part is a 4px white line */
+textarea::-webkit-scrollbar {
+  width: 14px;
+}
+
+textarea::-webkit-scrollbar-thumb {
+  background: var(--text);
+  background-clip: padding-box;
+  border-left: calc(14px - var(--edge)) solid transparent;
+}
+
+textarea::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Resize handle: two grey diagonal lines in an 8px square. Custom so it
+   looks the same with or without a scroll bar */
+textarea::-webkit-resizer {
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-size: 8px 8px;
+  background-position: 2px 2px;
+  background-image: linear-gradient(
+    135deg,
+    transparent 45%,
+    var(--grey) 45%, var(--grey) 56%,
+    transparent 56%, transparent 75%,
+    var(--grey) 75%, var(--grey) 86%,
+    transparent 86%
+  );
+}
+
+/* ---------- 4. Buttons -------------------------------------- */
+
+/* Pill buttons: white outline, .primary = white fill, .accent = purple */
+.text-button {
+  padding: 4px 14px;
+  border: 1px solid var(--text);
+  border-radius: var(--pill);
+  transition: background 120ms, color 120ms;
+}
+
+.text-button.primary:not(:disabled) {
+  background: var(--text);
+  color: #000000;
+}
+
+.text-button.accent:not(:disabled) {
+  background: var(--tyrian);
+  border-color: var(--tyrian);
+  color: var(--text);
+}
+
+/* All variants: grey on hover */
+.text-button:not(:disabled):hover,
+.text-button.primary:not(:disabled):hover,
+.text-button.accent:not(:disabled):hover {
+  background: var(--grey);
+  border-color: var(--grey);
+  color: #000000;
+}
+
+.text-button.big {
+  padding: 10px 24px;
+  font-size: 14px;
+}
+
+/* Button with a trailing arrow (top bar Open), arrow flips while open */
+.drop-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-right: 11px; /* arrow sits closer to the round end */
+}
+
+.drop-button svg {
+  transition: transform 120ms;
+}
+
+.drop-button.is-open svg {
+  transform: rotate(180deg);
+}
+
+/* Round buttons: 28px (22px small) */
+.round-button {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1.5px solid var(--text);
+  border-radius: 50%;
+  line-height: 1;
+  transition: background 120ms, color 120ms;
+}
+
+.round-button.small {
+  width: 22px;
+  height: 22px;
+}
+
+.round-button:not(:disabled):hover {
+  background: var(--text);
+  color: #000000;
+}
+
+/* Icon without a circle (backspace, pencil), same size as small round buttons */
+.icon-button {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  transition: color 120ms;
+}
+
+.icon-button:not(:disabled):hover {
+  color: var(--grey);
+}
+
+/* ---------- 5. Drop-down menus ------------------------------ */
+
+/* Opens under the top bar line, under its own button unless positioned otherwise */
+.menu-dropdown {
+  position: fixed;
+  top: calc(var(--bar-height) + 6px);
+  min-width: 200px;
+  padding: 4px;
+  background: var(--bg);
+  border: 1px solid var(--grey);
+  border-radius: var(--radius);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  z-index: 50;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  white-space: nowrap; /* one line per item */
+  padding: 5px 8px;
+  text-align: left;
+  /* Nested corner: drop-down radius minus its 4px padding = 10px */
+  border-radius: calc(var(--radius) - 4px);
+  font-size: 12px;
+}
+
+.menu-item:not(:disabled):hover {
+  background: var(--text);
+  color: #000000;
+}
+
+/* Keyboard-highlighted item (suggestions) */
+.menu-item.is-active {
+  background: var(--text);
+  color: #000000;
+}
+
+/* Current choice (sort) */
+.menu-item.is-current {
+  background: var(--tyrian);
+}
+
+.menu-label {
+  flex: 1;
+}
+
+.menu-shortcut {
+  color: var(--grey);
+  margin-left: 16px;
+}
+
+.menu-item:not(:disabled):hover .menu-shortcut {
+  color: #000000;
+}
+
+.menu-separator {
+  height: 1px;
+  margin: 4px 6px;
+  background: var(--grey);
+}
+
+/* ---------- 6. Dialogs -------------------------------------- */
+
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.dialog {
+  width: 380px;
+  padding: 24px;
+  text-align: center;
+  background: var(--bg);
+  border: 1px solid var(--grey);
+  border-radius: var(--radius);
+}
+
+.dialog-icon {
+  color: var(--text);
+}
+
+.dialog h2 {
+  margin: 10px 0 8px;
+  font-size: 17px;
+  font-weight: 400;
+}
+
+.dialog p {
+  margin: 0 0 20px;
+  line-height: 1.45;
+  white-space: pre-line; /* \n\n = new paragraph */
+}
+
+.dialog-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* Logo tile in About */
+.about-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius);
+  background: var(--tyrian);
+  color: var(--text);
+}
+
+.about-logo svg {
+  height: 46px;
+}
+
+/* ---------- 7. Layout --------------------------------------- */
+
+/* Top bar, then song list + main area side by side */
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.workspace {
+  flex: 1;
+  display: flex;
+  min-height: 0; /* lets children scroll instead of growing */
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+}
+
+/* Centered message area (Welcome, Reading…, errors) */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 100%;
+  padding: 24px;
+  text-align: center;
+}
+
+.empty p {
+  margin: 4px 0;
+}
+
+/* ---------- 8. Top bar -------------------------------------- */
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--bar-height);
+  padding: 0 14px;
+  border-bottom: var(--edge) solid var(--tyrian);
+  -webkit-app-region: drag; /* empty space drags the window */
+}
+
+/* Room for the macOS traffic lights */
+.top-bar.is-mac {
+  padding-left: 88px;
+}
+
+.top-bar button,
+.menu-bar {
+  -webkit-app-region: no-drag;
+}
+
+.top-bar-left,
+.top-bar-right {
+  display: flex;
+  align-items: center;
+}
+
+.top-bar-left {
+  gap: 10px;
+}
+
+.top-bar-right {
+  gap: 8px;
+}
+
+.top-bar-gap {
+  width: 10px;
+}
+
+.top-message {
+  color: var(--grey);
+  margin-right: 6px;
+}
+
+/* Title pill, same 28px height as the buttons. It's a button (opens About), no focus ring */
+.app-title {
+  font-size: 17px;
+  letter-spacing: 0.04em;
+  padding: 1px 13px 2px;
+  border-radius: var(--pill);
+  background: var(--tyrian);
+  color: var(--text);
+}
+
+.app-title:focus {
+  outline: none;
+}
+
+/* Logo mark as the M: slightly bigger, noteheads drop below the baseline */
+.title-mark {
+  height: 1.25em;
+  margin-right: 0.06em;
+  vertical-align: -0.3em;
+}
+
+/* Menus (Windows/Linux): white text, white pill on hover/open */
+.menu-bar {
+  display: flex;
+  gap: 2px;
+  margin-left: -6px;
+}
+
+.menu {
+  position: relative;
+}
+
+.menu-title {
+  padding: 1px 8px;
+  font-size: 13px; /* same as button text */
+  color: var(--text);
+  background: var(--bg);
+  border-radius: var(--pill);
+}
+
+.menu-title:hover,
+.menu-title.is-open {
+  background: var(--text);
+  color: #000000;
+}
+
+/* Open drop-down, aligned to the top bar's right padding */
+.open-choices {
+  right: 14px;
+  min-width: 140px;
+}
+
+/* Window buttons (Windows/Linux) in macOS traffic light colors */
+.round-button.window-button {
+  border-color: transparent;
+  color: rgba(0, 0, 0, 0.65);
+}
+
+.round-button.window-button.is-minimize { background: #febc2e; }
+.round-button.window-button.is-maximize { background: #28c840; }
+.round-button.window-button.is-close { background: #ff5f57; }
+
+.round-button.window-button:hover {
+  color: #000000;
+  filter: brightness(0.92);
+}
+
+/* ---------- 9. Song list ------------------------------------ */
+
+/* Search box fixed on top, rows scroll below it */
+.song-list {
+  display: flex;
+  flex-direction: column;
+  width: 320px;
+  flex-shrink: 0;
+  border-right: var(--edge) solid var(--tyrian);
+}
+
+.search {
+  padding: var(--row-top) 8px 12px;
+}
+
+.song-rows {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 8px 8px;
+}
+
+.search-field {
+  position: relative;
+}
+
+.search input,
+.search input:focus {
+  width: 100%;
+  height: var(--row-height);
+  padding-left: 36px;
+  padding-right: 44px; /* left: magnifying glass, right: sort arrow */
+  border-color: var(--tyrian);
+}
+
+/* Magnifying glass (direct child, so not the sort arrow) */
+.search-field > svg {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text);
+  pointer-events: none;
+}
+
+/* Replace the native (blue on macOS) clear button with a white x,
+   same path as CloseIcon */
+.search input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  cursor: pointer;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center / 12px no-repeat;
+}
+
+/* "5 of 66" */
+.search .small {
+  margin: 4px 2px 0;
+}
+
+/* Sort arrow. The whole 44px right end of the box is the button */
+.sort-anchor {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 44px;
+}
+
+.sort-button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+  height: 100%;
+  /* arrow tip 16px from the edge, same as the magnifying glass on the left */
+  padding-right: 12.5px;
+  border-radius: 0 var(--pill) var(--pill) 0;
+  color: var(--text);
+}
+
+.sort-button:hover {
+  color: var(--grey);
+}
+
+/* Under the search box, right-aligned */
+.sort-choices {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 180px;
+}
+
+/* Song row: name + subfolder, unsaved dot, close button */
+.song-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 6px 6px 10px;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.song-row:hover {
+  background: var(--grey);
+  color: #000000;
+}
+
+.song-row.is-selected {
+  background: var(--tyrian);
+  color: var(--text);
+}
+
+.song-row:hover .round-button {
+  border-color: #000000;
+}
+
+.song-row:hover .round-button:hover {
+  background: #000000;
+  color: var(--text);
+}
+
+.song-row.is-selected .round-button {
+  border-color: var(--text);
+}
+
+.song-row.is-selected .round-button:hover {
+  background: var(--text);
+  color: var(--tyrian);
+}
+
+.song-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Subfolder, e.g. "Artist/Album" */
+.song-folder {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 11px;
+  color: var(--grey);
+}
+
+.song-row:hover .song-folder {
+  color: #000000;
+}
+
+.song-row.is-selected .song-folder {
+  color: var(--text);
+}
+
+.changed-dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* ---------- 10. Start page and Welcome ---------------------- */
+
+/* Drop zone */
+.drop-zone {
+  position: relative;
+  margin: 24px;
+  height: calc(100% - 48px);
+}
+
+/* Drawn by DashedEdge (StartPage.tsx) for even corners. White while dragging */
+.dashed-edge {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--grey);
+  stroke-width: var(--edge);
+}
+
+.drop-zone.is-dragging .dashed-edge {
+  stroke: var(--text);
+}
+
+.start-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+/* Welcome: logo mark, purple pill, note */
+.welcome-mark {
+  height: 88px;
+  margin-bottom: 14px;
+  color: var(--text);
+}
+
+.welcome {
+  padding: 2px 22px 4px;
+  font-size: 30px;
+  letter-spacing: 0.04em;
+  border-radius: var(--pill);
+  background: var(--tyrian);
+  color: var(--text);
+}
+
+.empty .welcome-note {
+  margin-top: 8px;
+  font-size: 18px;
+}
+
+/* ---------- 11. Editor -------------------------------------- */
+
+.editor {
+  max-width: 900px;
+  padding: var(--row-top) 24px 40px;
+}
+
+/* Section headings */
+.editor h3 {
+  margin: 0 0 10px;
+  font-size: 11px;
+  font-weight: normal;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--grey);
+}
+
+/* File name + pencil, or the rename box */
+.editor-header h1 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 400;
+  word-break: break-all;
+}
+
+.file-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--row-height);
+  margin-bottom: 4px;
+}
+
+.file-name input {
+  flex: 1;
+  max-width: 420px;
+  font-size: 15px;
+}
+
+.rename-error {
+  margin: 0 0 6px;
+  color: var(--text);
+}
+
+/* Cover left, tags right */
+.editor-columns {
+  display: flex;
+  gap: 28px;
+  margin-top: 18px;
+}
+
+.cover {
+  width: 200px;
+  flex-shrink: 0;
+}
+
+/* Sharp corners (real cover shape), image fitted inside */
+.cover-box {
+  display: grid;
+  place-items: center;
+  width: 200px;
+  height: 200px;
+  padding: 10px;
+  text-align: center;
+  border: 1px solid var(--grey);
+  border-radius: 0;
+  overflow: hidden;
+}
+
+.cover:has(img) .cover-box {
+  padding: 0;
+}
+
+.cover-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.cover-buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+/* Label, then one input per value with its button */
+.fields {
+  flex: 1;
+  min-width: 0;
+}
+
+.field {
+  margin-bottom: 14px;
+}
+
+.field-label {
+  margin-bottom: 4px;
+  font-size: 11px;
+  color: var(--grey);
+}
+
+.value-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.value-row input,
+.value-row textarea {
+  flex: 1;
+  width: 100%;
+}
+
+/* Input with suggestions: the list opens right under it, same width */
+.suggest {
+  position: relative;
+  flex: 1;
+  display: flex;
+}
+
+.suggestions {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  min-width: 0;
+}
+
+/* Spacer so extra value rows line up with the first */
+.round-button-space {
+  width: 22px;
+  flex-shrink: 0;
+}

@@ -1,0 +1,98 @@
+{
+  "name": "minerva",
+  "private": true,
+  "version": "1.0.0",
+  "description": "A simple, offline music tag editor.",
+  "author": {
+    "name": "Hadeed Fawad (H4D33D)",
+    "url": "https://github.com/H4D33D"
+  },
+  "license": "UNLICENSED",
+  "homepage": "https://github.com/H4D33D/minerva",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/H4D33D/minerva.git"
+  },
+  "keywords": [
+    "music",
+    "tags",
+    "tag-editor",
+    "id3",
+    "metadata",
+    "electron",
+    "offline"
+  ],
+  "type": "module",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "start": "node scripts/dev.mjs",
+    "build": "tsc && tsc -p electron && vite build",
+    "dist": "npm run build && electron-builder --mac && rm -rf release/mac-arm64",
+    "dist:win": "npm run build && electron-builder --win --x64 && rm -rf release/win-unpacked",
+    "dist:linux": "npm run build && electron-builder --linux --x64 && rm -rf release/linux-unpacked"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "taglib-wasm": "^1.5.3",
+    "typescript": "^5.6.0",
+    "vite": "^7.0.0"
+  },
+  "build": {
+    "appId": "app.minerva",
+    "productName": "Minerva",
+    "copyright": "Copyright © 2026 Hadeed Fawad (H4D33D)",
+    "publish": null,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**",
+      "dist-electron/**"
+    ],
+    "mac": {
+      "target": "dmg",
+      "category": "public.app-category.music",
+      "icon": "icons/icon-mac.png"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "icons/icon.png"
+    },
+    "linux": {
+      "target": "AppImage",
+      "category": "Audio",
+      "icon": "icons/icon.png",
+      "synopsis": "A simple, offline music tag editor",
+      "maintainer": "Hadeed Fawad (H4D33D)"
+    },
+    "extraResources": [
+      {
+        "from": "LICENSE",
+        "to": "licenses/Minerva-LICENSE.txt"
+      },
+      {
+        "from": "node_modules/taglib-wasm/LICENSE",
+        "to": "licenses/taglib-wasm-LICENSE.txt"
+      },
+      {
+        "from": "licenses/TagLib-LGPL-2.1.txt",
+        "to": "licenses/TagLib-LGPL-2.1.txt"
+      },
+      {
+        "from": "src/fonts/LICENSE-AtkinsonHyperlegible.txt",
+        "to": "licenses/AtkinsonHyperlegible-LICENSE.txt"
+      },
+      {
+        "from": "licenses/THIRD-PARTY.txt",
+        "to": "licenses/THIRD-PARTY.txt"
+      }
+    ]
+  }
+}

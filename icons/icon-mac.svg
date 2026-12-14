@@ -1,0 +1,38 @@
+<!-- Minerva - Copyright (c) 2026 Hadeed Fawad (H4D33D). All rights reserved. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Minerva's app icon for Mac. macOS wants every app icon in its own
+       rounded square (a "squircle"), 824 wide on the 1024 canvas with
+       clear space around it, or it shrinks the icon into a grey box.
+       So the tile and the mark are both drawn at that size here. -->
+
+  <!-- The tile: from 100 to 924. Each C line draws one corner as a
+       smooth curve, from the middle of one side to the middle of the next. -->
+  <path fill="#66023C" d="
+    M 512 100
+    C 898 100, 924 126, 924 512
+    C 924 898, 898 924, 512 924
+    C 126 924, 100 898, 100 512
+    C 100 126, 126 100, 512 100
+    Z"/>
+
+  <!-- Everything white, as in logo.svg but scaled to the smaller tile -->
+  <g fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round">
+    <!-- The M: two stems joined by a V -->
+    <path d="
+      M 384 252
+      L 466 252
+      L 559 406
+      L 652 307
+      L 734 307
+      L 734 688
+      L 652 688
+      L 652 428
+      L 545 542
+      L 466 412
+      L 466 633
+      L 384 633
+      Z"/>
+    <!-- The noteheads -->
+    <ellipse cx="378" cy="648" rx="91" ry="65" transform="rotate(-21 378 648)"/>
+    <ellipse cx="646" cy="703" rx="91" ry="65" transform="rotate(-21 646 703)"/>
+  </g></svg>

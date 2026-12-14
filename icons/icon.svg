@@ -1,0 +1,31 @@
+<!-- Minerva - Copyright (c) 2026 Hadeed Fawad (H4D33D). All rights reserved. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Minerva's app icon for Windows and Linux: the logo on a tile of
+       Tyrian purple that fills the whole canvas. Each corner is a quarter
+       of a circle of radius 199, the same as logo.svg (14 / 72 of 1024,
+       matching the app's 14px corners). Those systems show an icon
+       exactly as it is. -->
+  <rect width="1024" height="1024" rx="199" fill="#66023C"/>
+
+  <!-- Everything white. The thin round-edged outline (stroke) softens
+       every corner a little, on the M and the noteheads alike. -->
+  <g fill="#FFFFFF" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round">
+    <!-- The M: two stems joined by a V (the same mark as logo.svg) -->
+    <path d="
+      M 353 189
+      L 455 189
+      L 570 380
+      L 686 257
+      L 788 257
+      L 788 730
+      L 686 730
+      L 686 408
+      L 553 549
+      L 455 388
+      L 455 662
+      L 353 662
+      Z"/>
+    <!-- The noteheads -->
+    <ellipse cx="345" cy="681" rx="113" ry="81" transform="rotate(-21 345 681)"/>
+    <ellipse cx="678" cy="749" rx="113" ry="81" transform="rotate(-21 678 749)"/>
+  </g></svg>
