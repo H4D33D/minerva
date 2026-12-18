@@ -15,6 +15,10 @@ Minerva is a simple music tag editor. Open your songs, fix the title, artist, al
 
 It only shows and edits what's actually in your files. Nothing is made up or filled in for you.
 
+<p align="center">
+  <img src="assets/minerva-welcome-screen.png" alt="Minerva welcome screen" width="100%">
+</p>
+
 ## Features
 
 - **Edit tags:** title, artist, album, genre, year, track and disc numbers, lyrics, comment, composer, album artist and cover art.
@@ -24,6 +28,14 @@ It only shows and edits what's actually in your files. Nothing is made up or fil
 - **Song List:** make a text file of every song in a folder: artist, title, album, year, genre and date.
 - **Search and sort:** find songs fast and sort the list how you want.
 - **Safe saving:** if a save fails, your file is put back the way it was, and Minerva won't save over a file another app changed.
+
+<p align="center">
+  <img src="assets/minerva-editing.png" alt="Editing a song in Minerva" width="100%">
+</p>
+
+<p align="center">
+  <img src="assets/minerva-start-screen.png" alt="Minerva start screen" width="100%">
+</p>
 
 ## Download
 
